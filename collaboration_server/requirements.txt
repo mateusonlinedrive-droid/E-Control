@@ -1,0 +1,7 @@
+fastapi==0.165.1
+uvicorn==0.55.0
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+google-auth==2.63.2
+requests==2.34.2
+CacheControl>=0.14,<1

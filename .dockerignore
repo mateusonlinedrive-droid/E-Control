@@ -1,0 +1,7 @@
+*
+!collaboration_server/
+!collaboration_server/**
+collaboration_server/__pycache__/
+collaboration_server/*.db
+collaboration_server/.env
+collaboration_server/.env.*
