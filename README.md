@@ -1,74 +1,28 @@
-<p align="center">
-  <img src=".github/assets/e-control-cover.svg" alt="E-Control — Operação TikTok Shop — Next Ecommerce — Beta" width="100%">
-</p>
+# E-Control
 
-<p align="center">
-  <strong>Aplicativo Windows para acompanhar marcas, demandas e equipes.</strong><br>
-  Um espaço de trabalho para a operação TikTok Shop da Next Ecommerce.
-</p>
+Aplicativo Windows em beta para organizar a operação TikTok Shop da Next Ecommerce.
 
-<p align="center">
-  <a href="https://github.com/mateusonlinedrive-droid/E-Control/releases/latest"><strong>Baixar o E-Control</strong></a>
-  &nbsp; · &nbsp;
-  <a href="docs/COMECAR.md">Primeiros passos</a>
-  &nbsp; · &nbsp;
-  <a href="docs/ATUALIZACOES.md">Atualização automática</a>
-</p>
+## Versão 0.9.0
 
-## Beta em evolução
+- Marcas, regras e cronogramas conectados à planilha Google.
+- Login individual pelo Google, perfil e liberação de participantes.
+- Times, cargos de Account, Executor e Supervisor e demandas com prazo.
+- Metas por loja para convites enviados e amostras aprovadas.
+- Registro de produção, progresso automático, checklist e estornos com histórico.
+- Demandas próprias do Executor e acompanhamento da hierarquia operacional.
+- Relatórios por demanda, pessoa, semana e mês em HTML interativo ou texto organizado.
+- HTML com busca por loja, metas expansíveis e impressão/PDF.
+- Temas claro e escuro e atualização automática assinada ao fechar o aplicativo.
+- Chat geral e por time como recurso opcional.
 
-O E-Control está em **versão beta**. O uso da equipe orienta correções, melhorias de interface e ajustes nos fluxos. As demonstrações de apresentação usam dados fictícios.
+As quantidades são informadas pela equipe. Não há consulta automática ao TikTok Shop nem gravação automática desses lançamentos na planilha.
 
-## O que você encontra
+## Instalar e atualizar
 
-| Área | O que ela permite fazer |
-| --- | --- |
-| **Marcas e regras** | Localizar empresas e consultar responsáveis, regras e observações da base autorizada. |
-| **Cronogramas** | Acompanhar registros em lista ou calendário, filtrar períodos e exportar CSV. |
-| **Demandas** | Definir marca, responsável, prazo e prioridade, com checklist, comentários e histórico. |
-| **Gráficos** | Consultar demandas concluídas e pendentes conforme o cargo e os vínculos da pessoa. |
-| **Pessoas e times** | Organizar os times Sharks e Fox, os cargos e os responsáveis. |
-| **Meu perfil** | Entrar com a própria conta Google e editar o nome de exibição. |
+Baixe o instalador da [versão mais recente](https://github.com/mateusonlinedrive-droid/E-Control/releases/latest). Não é necessário instalar Python nem informar API key. Cada pessoa usa sua própria conta Google e precisa de acesso liberado pela empresa e permissão na planilha.
 
-O aplicativo oferece temas claro e escuro, identidade em coral e ciano e fundos animados.
+Quem já tem o aplicativo pode usar **Verificar atualizações**, aguardar o download, salvar as edições e fechar para instalar. O canal [InfoNext-App](https://github.com/mateusonlinedrive-droid/InfoNext-App/releases/latest) preserva a compatibilidade com as instalações anteriores.
 
-### Uma visão para cada cargo
+[Apresentação e privacidade](https://mateusonlinedrive-droid.github.io/E-Control/).
 
-- **Account:** cria demandas para os Executores vinculados e acompanha o próprio gráfico e os desses Executores.
-- **Executor:** consulta e atualiza as próprias demandas, atribuídas pelo seu Account ou pelo Supervisor do time.
-- **Supervisor:** acompanha o próprio time, atribui demandas a Accounts e Executores e escolhe quais gráficos exibir. Os gráficos começam ocultos.
-
-Cada Executor tem um Account do mesmo time. Um Account pode ter vários Executores. Cada time tem um Supervisor designado pelo **Master**.
-
-Master e Admin são permissões administrativas, separadas dos cargos operacionais. Somente o Master pode designar ou remover Supervisores e retirar permissões de Admin.
-
-### Chat como recurso extra
-
-O chat geral e os canais por time são um **extra opcional**. Os comentários vinculados às demandas integram o fluxo operacional, independentemente desse módulo.
-
-## Instalar e entrar
-
-1. Abra a [versão mais recente](https://github.com/mateusonlinedrive-droid/E-Control/releases/latest) e baixe o instalador **E-Control-Setup**.
-2. Execute o instalador e abra o atalho **E-Control**.
-3. Entre com sua própria conta Google e conecte a planilha autorizada.
-4. Solicite ao responsável a liberação na empresa e a configuração do time, cargo e vínculos.
-
-Você precisa de **Windows**, conexão com a internet e permissões na planilha. Não precisa instalar Python, informar API key ou entrar no GitHub para usar o aplicativo.
-
-## Atualização pelo aplicativo
-
-O E-Control consulta novas versões ao abrir. Também é possível usar **Verificar atualizações**. O download acontece em segundo plano e o atualizador confere a assinatura e a integridade do pacote.
-
-**Salve suas edições e feche o aplicativo para instalar a versão preparada.** A nova versão passa por uma verificação de inicialização antes da reabertura.
-
-Novas versões chegam à equipe após a publicação aprovada pelo responsável. Consulte [como funciona a atualização](docs/ATUALIZACOES.md).
-
-## Dados e acesso
-
-A planilha Google autorizada permanece como fonte dos dados operacionais. Demandas e vínculos usam o serviço de colaboração online. O acesso às demandas respeita o cargo e o time; a edição da planilha segue as permissões Google.
-
-O E-Control apoia a operação TikTok Shop com os registros da base existente. A versão atual não inclui integração direta com a API do TikTok, CRM completo de creators, pagamentos automáticos ou gestão financeira.
-
----
-
-<p align="center"><strong>E-Control</strong><br>Next Ecommerce · Operação TikTok Shop · Beta</p>
+O produto está em beta e pode receber melhorias. O serviço online é separado do aplicativo Windows; o código de produção fica em `collaboration_neon/`. Não publicar credenciais, tokens, dados da planilha ou chaves privadas neste repositório.

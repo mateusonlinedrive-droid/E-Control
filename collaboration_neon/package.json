@@ -1,0 +1,18 @@
+{
+  "name": "infonext-collaboration",
+  "private": true,
+  "version": "0.6.1",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1",
+    "jose": "6.2.19",
+    "@neon/functions": "0.11.0"
+  },
+  "devDependencies": {
+    "pg-mem": "3.0.14",
+    "esbuild": "0.28.2"
+  }
+}
