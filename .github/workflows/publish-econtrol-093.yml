@@ -1,0 +1,112 @@
+name: Publicar E-Control 0.9.3
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-econtrol-093.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-approved-econtrol-093
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copiar somente os arquivos assinados e aprovados da versão 0.9.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          """Copy only the previously approved 0.9.3 release into its legacy update channel."""
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import tempfile
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          
+          SOURCE='mateusonlinedrive-droid/E-Control'
+          TARGET='mateusonlinedrive-droid/E-Control'
+          TAG='v0.9.3'
+          EXPECTED={'E-Control-Setup-0.9.3.exe': (62368415, 'f854c312930e97b42c6cded0c5da89bed2b913cb5c996c384bb5438e362eacc3'), 'InfoNext-0.9.3-win64.zip': (48602905, '89ee1e9bfed8ff46bafcbb0e43d57f5b8f905d964fdb499446740a3d68879408'), 'InfoNext-update.json': (364, 'a6cb358da17dea8eabe172b214d60acc1dc4574b5eadb0aa28ef95423c3b0876'), 'InfoNext-update.sig': (88, 'c0747bc53468b2fa2b5e189317c7d43201e1acfdaa1d6ac8a04f148329f04662'), 'LEIA-ME.txt': (3988, '1615e86e8ccf482c53555f16def3f578e5fa23ee932a5a052b1dcddf1e4bda8b')}
+          
+          def digest(path):
+           h=hashlib.sha256()
+           with path.open('rb') as f:
+            for chunk in iter(lambda:f.read(1024*1024),b''):h.update(chunk)
+           return h.hexdigest()
+          
+          def validate(folder):
+           for name,(size,sha) in EXPECTED.items():
+            path=folder/name
+            if path.stat().st_size!=size or digest(path)!=sha:raise RuntimeError('Approved asset mismatch: '+name)
+           manifest=json.loads((folder/'InfoNext-update.json').read_bytes())
+           if manifest['repository']!='mateusonlinedrive-droid/InfoNext-App' or manifest['tag']!=TAG or manifest['version']!='0.9.3':raise RuntimeError('Wrong compatibility manifest')
+           package=manifest['asset_name']
+           if package!='InfoNext-0.9.3-win64.zip' or manifest['payload_sha256']!=EXPECTED[package][1] or manifest['payload_size']!=EXPECTED[package][0]:raise RuntimeError('Wrong signed payload')
+           # Exact SHA-256 pins include the approved signature bytes. Desktop clients
+           # independently verify Ed25519 against their already-installed public key.
+           if len(base64.b64decode((folder/'InfoNext-update.sig').read_bytes(),validate=True))!=64:raise RuntimeError('Invalid signature encoding')
+          
+          def restore():
+           if os.environ.get('GITHUB_REPOSITORY')!=TARGET:raise RuntimeError('This workflow only runs in the compatibility repository')
+           token=os.environ['GH_TOKEN']
+           def api(method,path,body=None):
+            url='https://api.github.com'+path
+            data=None if body is None else json.dumps(body).encode()
+            headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'E-Control-compatibility-restore','Content-Type':'application/json'}
+            with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=headers,method=method),timeout=90) as r:return json.load(r)
+           folder=Path(tempfile.mkdtemp(prefix='econtrol-approved-093-'))
+           base_url='https://troy-oliver-uncle-cleaning.trycloudflare.com/approved-093-e49cb3df74d199933ba8fad2cb0f7e79/'
+           for name,(size,sha) in EXPECTED.items():
+            url=base_url+urllib.parse.quote(name)
+            # Public approved assets only; no GitHub credential goes to this host.
+            with urllib.request.urlopen(url,timeout=180) as response,(folder/name).open('wb') as output:
+             count=0
+             while chunk:=response.read(1024*1024):
+              count+=len(chunk)
+              if count>size:raise RuntimeError('Download too large: '+name)
+              output.write(chunk)
+           validate(folder)
+           latest_before=api('GET','/repos/'+TARGET+'/releases/latest')
+           if tuple(int(p) for p in latest_before['tag_name'].removeprefix('v').split('.'))>(0, 9, 3):raise RuntimeError('A newer stable version already exists; refusing downgrade')
+           releases=api('GET','/repos/'+TARGET+'/releases?per_page=100')
+           target=next((r for r in releases if r['tag_name']==TAG),None)
+           if target is None:
+            target=api('POST','/repos/'+TARGET+'/releases',{'tag_name':TAG,'target_commitish':'main','name':'E-Control 0.9.3 — Interface e navegação','draft':True,'prerelease':False})
+           release_id=target['id']
+           existing={a['name']:a for a in api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')}
+           for name,(size,sha) in EXPECTED.items():
+            old=existing.get(name)
+            if old:
+             if old['size']==size and old.get('digest')=='sha256:'+sha and old['state']=='uploaded':
+              print('Already verified: '+name);continue
+             raise RuntimeError('An asset with different bytes already exists; no overwrite: '+name)
+            url=f'https://uploads.github.com/repos/{TARGET}/releases/{release_id}/assets?name='+urllib.parse.quote(name)
+            request=urllib.request.Request(url,data=(folder/name).read_bytes(),headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/octet-stream'},method='POST')
+            with urllib.request.urlopen(request,timeout=180) as response:uploaded=json.load(response)
+            if uploaded['size']!=size or uploaded.get('digest')!='sha256:'+sha or uploaded['state']!='uploaded':raise RuntimeError('Upload did not verify: '+name)
+            print('Uploaded and verified: '+name)
+           assets=api('GET',f'/repos/{TARGET}/releases/{release_id}/assets?per_page=100')
+           for name,(size,sha) in EXPECTED.items():
+            a=next(a for a in assets if a['name']==name)
+            if a['size']!=size or a.get('digest')!='sha256:'+sha:raise RuntimeError('Final asset mismatch')
+           body='E-Control 0.9.3 — Interface e navegação\n\nEsta versão reúne as melhorias visuais das revisões locais 0.9.1, 0.9.2 e 0.9.3.\n\n- Caixas e formulários sem a barra padrão do Windows, com cabeçalho próprio, cantos arredondados e botão de fechar.\n- Fundo do painel escurecido enquanto uma caixa está aberta e formulários com leitura mais limpa.\n- Entrada suave nas caixas, com leve zoom e aparecimento gradual em 240 ms.\n- Tela inicial com duração mínima de 1,6 segundo e animação de carregamento mais calma.\n- Barras de rolagem finas, arredondadas e sem setas, nos dois temas e nos dois sentidos.\n- Mesmo padrão nos formulários, detalhes, demandas, relatórios, chat, tabelas e listas suspensas.\n- Mantém as metas por loja, os registros de convites e amostras aprovadas e os relatórios da 0.9.0.\n\nAs animações respeitam a opção de movimento reduzido do Windows. Consultas, login e gravações continuam sem atraso artificial.\n\nPara atualizar: clique em Verificar atualizações, aguarde o download, salve suas edições e feche o aplicativo. A instalação ocorre ao fechar e preserva a versão anterior, suas configurações e seus dados.\n\nPara primeira instalação, baixe E-Control-Setup-0.9.3.exe. Não é necessário instalar Python nem informar API key; cada pessoa usa sua própria conta Google.\n\nO E-Control continua em beta. Esta revisão visual utiliza o serviço online já existente e não altera as regras de acesso ou os dados da empresa.\n'
+           published=api('PATCH',f'/repos/{TARGET}/releases/{release_id}',{'tag_name':TAG,'name':'E-Control 0.9.3 — Interface e navegação','body':body,'draft':False,'prerelease':False,'make_latest':'true'})
+           latest=api('GET','/repos/'+TARGET+'/releases/latest')
+           if latest['id']!=published['id'] or latest['draft'] or latest['tag_name']!=TAG:raise RuntimeError('Latest release verification failed')
+           print('Release published: '+latest['html_url'])
+          
+          if __name__=='__main__':restore()
+          PY
+
