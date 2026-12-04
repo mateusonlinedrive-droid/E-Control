@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">E-Control — Next Ecommerce</title><desc id="desc">Aplicativo beta para a operação TikTok Shop, com identidade em grafite, coral e ciano.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101014"/><stop offset="1" stop-color="#1a1b23"/></linearGradient><path id="e" d="M25 22H76V34H39V44H67V56H39V66H76V78H25Z"/></defs>
+<rect width="1280" height="360" rx="22" fill="url(#bg)"/>
+<g fill="none" stroke-width="1"><circle cx="1155" cy="85" r="258" stroke="#25f4ee" opacity=".13"/><circle cx="1155" cy="85" r="214" stroke="#fe2c55" opacity=".16"/><circle cx="1155" cy="85" r="170" stroke="#25f4ee" opacity=".12"/></g>
+<circle cx="1051" cy="-66" r="5" fill="#25f4ee"/><circle cx="990" cy="222" r="4" fill="#fe2c55"/>
+<g transform="translate(58 110) scale(1.36)"><rect width="100" height="100" rx="20" fill="#161823"/><use href="#e" fill="#25f4ee" transform="translate(-3.5 -3.5)"/><use href="#e" fill="#fe2c55" transform="translate(3.5 3.5)"/><use href="#e" fill="#f6f7f9"/><path d="M80 44H90V56H80Z" fill="#25f4ee"/></g>
+<g font-family="Inter,Arial,sans-serif"><text x="229" y="103" fill="#b0b1bf" font-size="12" letter-spacing="3">NEXT ECOMMERCE / OPERAÇÃO TIKTOK SHOP</text><text x="224" y="190" fill="#f6f7f9" font-size="79" font-weight="700" letter-spacing="-4">E-Control<tspan fill="#25f4ee">.</tspan></text><text x="229" y="233" fill="#b0b1bf" font-size="20">Marcas, demandas e equipes em um só aplicativo.</text><rect x="230" y="266" width="71" height="27" rx="13" fill="#3b202c"/><text x="246" y="284" fill="#ff9caf" font-size="11" letter-spacing="1">BETA</text><text x="319" y="285" fill="#b0b1bf" font-size="12" letter-spacing="1">WINDOWS + GOOGLE</text></g>
+<path d="M1084 300H1218" stroke="#25f4ee" stroke-width="3"/><path d="M1140 312H1218" stroke="#fe2c55" stroke-width="3"/>
+</svg>
