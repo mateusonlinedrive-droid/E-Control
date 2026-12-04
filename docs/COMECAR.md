@@ -1,6 +1,6 @@
 # Começar no E-Control
 
-O E-Control é um aplicativo Windows em beta para a operação TikTok Shop da Next Ecommerce.
+O E-Control é um aplicativo Windows em beta para a operação TikTok Shop da Matz Inc..
 
 ## Acesso
 
