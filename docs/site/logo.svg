@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="E-Control">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="E-Control · Matz Inc.">
+<title>E-Control</title><desc>Produto Matz Inc. para gestão da operação TikTok Shop.</desc>
 <rect width="100" height="100" rx="20" fill="#161823"/>
 <defs><path id="e" d="M25 22H76V34H39V44H67V56H39V66H76V78H25Z"/></defs>
 <use href="#e" fill="#25f4ee" transform="translate(-3.5 -3.5)"/>

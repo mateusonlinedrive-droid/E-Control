@@ -1,8 +1,8 @@
 # E-Control
 
-Aplicativo Windows em beta para organizar a operação TikTok Shop da Next Ecommerce.
+Aplicativo Windows em beta para organizar a operação TikTok Shop da Matz Inc..
 
-## Versão 0.9.3
+## Versão 0.10.0
 
 - Caixas e formulários integrados, com cabeçalho próprio, cantos arredondados e entrada animada.
 - Carregamento inicial mais suave e barras de rolagem finas, sem setas, nos dois temas.
@@ -19,6 +19,10 @@ Aplicativo Windows em beta para organizar a operação TikTok Shop da Next Ecomm
 - Chat geral e por time como recurso opcional.
 
 As quantidades são informadas pela equipe. Não há consulta automática ao TikTok Shop nem gravação automática desses lançamentos na planilha.
+
+## Identidade Matz Inc.
+
+O E-Control é um produto Matz Inc. O aplicativo, seus materiais e as páginas de apresentação e privacidade seguem essa identidade. Os nomes técnicos do canal de atualização e do armazenamento são mantidos para preservar a compatibilidade.
 
 ## Instalar e atualizar
 

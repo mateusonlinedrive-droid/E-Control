@@ -1,0 +1,50 @@
+name: Publicar páginas E-Control · Matz Inc.
+
+# Disparo manual: cada publicação deve ser autorizada pelo responsável.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-matz-pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e-control-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Conferir conteúdo público
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path('docs/site')
+          expected = {'index.html', 'privacidade.html', 'styles.css', 'logo.svg', '.nojekyll'}
+          actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+          assert actual == expected, 'A pasta pública contém arquivos inesperados.'
+          assert all('Matz Inc.' in (root / name).read_text(encoding='utf8') for name in ('index.html','privacidade.html'))
+          assert not any(p.is_symlink() for p in root.rglob('*'))
+          assert all((root / name).stat().st_size < 100000 for name in expected)
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar site
+        id: deployment
+        uses: actions/deploy-pages@v4
