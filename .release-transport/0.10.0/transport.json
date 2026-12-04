@@ -1,0 +1,129 @@
+{
+  "version": "0.10.0",
+  "previous_version": "0.9.3",
+  "publication_authorized": true,
+  "authorization": "User: publica; subsequent confirmation: pode fazer",
+  "repository_path": ".release-transport/0.10.0",
+  "parts": [
+    {
+      "name": "part-00.bin",
+      "size": 65536,
+      "sha256": "0393a2295eb73aeacf34b9d454876ffd12afa237901e24601b125f739482f1ef"
+    },
+    {
+      "name": "part-01.bin",
+      "size": 65536,
+      "sha256": "16804ba74c8801357051b4d93e21967d7c349fa44325e720de5b63cb7ca76882"
+    },
+    {
+      "name": "part-02.bin",
+      "size": 65536,
+      "sha256": "7a73056e1a3bcbdc6ce56ff9221d82ed38427c52c28dfb5232140c8bf3010c2e"
+    },
+    {
+      "name": "part-03.bin",
+      "size": 65536,
+      "sha256": "cd8655030ed41ac74a37ef0d5515a5c016ef1d26fb2f0084f9b67bd436558315"
+    },
+    {
+      "name": "part-04.bin",
+      "size": 65536,
+      "sha256": "b87e70d4fad93e7fe2fb3eea93186acb46e25f37ea2f0160954d0604d4b07e4f"
+    },
+    {
+      "name": "part-05.bin",
+      "size": 65536,
+      "sha256": "beb01e186c796031b5f0c5de57d3b88a702ec1c7f6a27a7d046c36761ee59cc0"
+    },
+    {
+      "name": "part-06.bin",
+      "size": 65536,
+      "sha256": "e5c24d0e2506e8b13e7c2f17bedec225e6000c2cdb1764f72baf73ebfef70d09"
+    },
+    {
+      "name": "part-07.bin",
+      "size": 65536,
+      "sha256": "a9e16060ac6c3f2f3f814e340b59d706b9820bbfc1ff532aba10bd262911f79b"
+    },
+    {
+      "name": "part-08.bin",
+      "size": 65536,
+      "sha256": "b3346e6f0ba7449e3d04f3dbdd154bf7cfa79dd1b20563bb07b7580bdd5f4cdc"
+    },
+    {
+      "name": "part-09.bin",
+      "size": 65536,
+      "sha256": "1a66d43942783159a09eb52f8178e93db23038f27dc379bb77122185effeabbe"
+    },
+    {
+      "name": "part-10.bin",
+      "size": 65536,
+      "sha256": "84104663f62779f9e710a8248d01d2a7bfe7ae5e903a150809fa8fe29c2504fb"
+    },
+    {
+      "name": "part-11.bin",
+      "size": 65536,
+      "sha256": "59006adc2365c42a1ed1f1da59db1359da853561b9f16eb64c8f04a4705a500d"
+    },
+    {
+      "name": "part-12.bin",
+      "size": 65536,
+      "sha256": "72b51deca20f5a44198c7d188a2e09ea9a0b2477a734fc97cf833bd57319dcf4"
+    },
+    {
+      "name": "part-13.bin",
+      "size": 65536,
+      "sha256": "8bf0749d23540c632da48a2f22260824c5c56e1a128b500d46dd307010198bca"
+    },
+    {
+      "name": "part-14.bin",
+      "size": 65536,
+      "sha256": "451bb5f79bb5fd4eae5c4bb3423039463356d3d15bb8a7ebc76527dd6f7f8b68"
+    },
+    {
+      "name": "part-15.bin",
+      "size": 65536,
+      "sha256": "f6992a88791e4f07875ae5dce71abb388d928cdc2503e03d401bbf7981287ed2"
+    },
+    {
+      "name": "part-16.bin",
+      "size": 65536,
+      "sha256": "d61bf062daaf8548d6647a8f7c6522334ec0a71b1df567f3446ef45016a92686"
+    },
+    {
+      "name": "part-17.bin",
+      "size": 65536,
+      "sha256": "41dc168c26bb1d65ac410cc369a50009c12153ae53594f9d6e8b2fc385368509"
+    },
+    {
+      "name": "part-18.bin",
+      "size": 15945,
+      "sha256": "13b09f64bfa51d82b4fbac849f6fec5153929db1e3cd7ef343138b7222c23232"
+    }
+  ],
+  "size": 1195593,
+  "sha256": "93e982375a844d997de05998bc0a2fec4c0bc2dc4dc1a6f625a14e8c06d5c1cb",
+  "no_credentials_in_transport": true,
+  "output_assets": {
+    "E-Control-Setup-0.10.0.exe": {
+      "size": 62369735,
+      "sha256": "d28f3fa05096c1b5c06add1eb38c3be13f65ddd1c030a140ab63c90818af74e6"
+    },
+    "InfoNext-0.10.0-win64.zip": {
+      "size": 48603046,
+      "sha256": "dfdd386bded09aeee3037622774d9ed235124ff0fda153a88b2c7e79d66c7902"
+    },
+    "InfoNext-update.json": {
+      "size": 367,
+      "sha256": "2e7d8dbcce2aad0d66903f31bf2882cbf159f6d12065778d4e5bb9dbed9b5817"
+    },
+    "InfoNext-update.sig": {
+      "size": 88,
+      "sha256": "49ee68542041881cb8a8f0fdeeb9454d9b3ccb794f417472e35e0dad60d57d4e"
+    },
+    "LEIA-ME.txt": {
+      "size": 4052,
+      "sha256": "62f37af89ba931e9a0d9f93c40bdab0c537cc1d36cc476dc1e646afceb89e4af"
+    }
+  }
+}
