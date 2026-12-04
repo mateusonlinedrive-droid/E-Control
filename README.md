@@ -2,8 +2,11 @@
 
 Aplicativo Windows em beta para organizar a operação TikTok Shop da Next Ecommerce.
 
-## Versão 0.9.0
+## Versão 0.9.3
 
+- Caixas e formulários integrados, com cabeçalho próprio, cantos arredondados e entrada animada.
+- Carregamento inicial mais suave e barras de rolagem finas, sem setas, nos dois temas.
+- Melhorias visuais também nos relatórios, no chat, nas tabelas e nas listas suspensas.
 - Marcas, regras e cronogramas conectados à planilha Google.
 - Login individual pelo Google, perfil e liberação de participantes.
 - Times, cargos de Account, Executor e Supervisor e demandas com prazo.
